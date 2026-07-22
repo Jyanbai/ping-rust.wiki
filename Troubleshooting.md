@@ -30,7 +30,11 @@ sudo ss -lntup
 
 ## 链式代理启用后 UDP 失败
 
-HTTP 和 SOCKS5 链式出口在当前 shoes 内核中只支持 TCP。需要 UDP 时请选择 Shadowsocks、VLESS 或 Trojan 等 shoes 已实现 UDP-over-TCP 的出口。
+HTTP、SOCKS5 和 Trojan 链式出口在当前 shoes 内核中只支持 TCP。需要 UDP-over-TCP 时请选择已验证的 Shadowsocks 或 VLESS 出口。若受管入站包含 Hysteria2/TUIC，ping-rust 会拒绝启用全局链式代理，避免 UDP 静默直连。
+
+## 链式节点端口可达但无法使用
+
+进入 `9) 其他 → 1) 链式代理 → 4) 测试节点（完整代理）`。该测试会通过临时 shoes 入口验证密码或 UUID、TLS/Reality 握手和真实 HTTP 出口；只有端口开放并不代表节点协议可用。
 
 ## 低内存编译时间过长
 
