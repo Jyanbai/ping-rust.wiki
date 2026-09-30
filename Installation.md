@@ -29,7 +29,7 @@ bash <(curl --proto '=https' --tlsv1.2 -fsSL \
 
 ```bash
 # 指定版本
-bash scripts/install.sh --version v0.1.12
+bash scripts/install.sh --version v0.2.0
 
 # 只安装管理工具，不部署 Reality
 bash scripts/install.sh --no-bootstrap
@@ -54,3 +54,4 @@ ping-rust --version
 command -v prs
 sudo systemctl status shoes.service
 ```
+
