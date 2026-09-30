@@ -9,7 +9,7 @@ sudo ping-rust service stop
 sudo ping-rust service start
 ```
 
-也可以进入 `prs → 5) 运行管理`。
+也可以进入 `prs → 5) 运行管理`。常规受管 profile 的新增、修改端口、删除非最后节点会尝试 Verified Hot Reload，并验证 MainPID、服务状态与监听集合；失败恢复旧配置和服务状态。
 
 ## 日志
 
@@ -22,10 +22,10 @@ sudo journalctl -u shoes.service -f
 
 ```bash
 sudo ping-rust self-update
-sudo ping-rust self-update --version v0.1.12
+sudo ping-rust self-update --version v0.2.0
 ```
 
-自更新会验证 Release 来源、`SHA256SUMS` 与目标版本，使用原子替换并在失败时回滚。
+主菜单 `6) 更新` 是 Update Center：提供 ping-rust 自更新、已验证 shoes pin、显式 Release 安装和状态检查。已知较低 shoes Release 默认拒绝，需明确允许降级。自更新会验证 Release 来源、`SHA256SUMS` 与目标版本，使用原子替换并在失败时回滚。
 
 ## 备份和恢复
 
@@ -43,3 +43,4 @@ sudo ping-rust uninstall --purge
 ```
 
 执行清除配置前先创建备份；敏感配置删除后可能无法恢复。
+

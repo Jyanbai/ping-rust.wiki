@@ -1,28 +1,24 @@
-# 支持协议
+# 支持协议（v0.2.0）
 
-## 服务端快速预设
+| 菜单 | 协议 | 分级 |
+|---:|---|---|
+| 1 | TUIC v5 | 稳定 |
+| 2 | Hysteria2 | 稳定 |
+| 3 | Shadowsocks（含 SS2022 + ShadowTLS v3） | 稳定 |
+| 4 | VLESS-REALITY-Vision | 稳定 |
+| 5 | AnyTLS | 稳定 |
+| 6 | VLESS-TLS-Vision | 稳定 |
+| 7 | VLESS-WS-TLS | 稳定 |
+| 8 | Trojan-TLS | 稳定 |
+| 9 | Trojan-REALITY | 稳定 |
+| 10 | VMess-WS-TLS | 稳定 |
+| 11 | SOCKS5 | 稳定 |
+| 12 | Snell v3 | 实验性 |
+| 13 | NaiveProxy | 实验性 |
 
-| 菜单 | 协议 |
-|---:|---|
-| 1 | TUIC v5 |
-| 2 | Hysteria2 |
-| 3 | Shadowsocks |
-| 4 | VLESS-REALITY-Vision（推荐） |
-| 5 | AnyTLS |
-| 6 | VLESS-TLS-Vision |
-| 7 | VLESS-WS-TLS |
-| 8 | Trojan-TLS |
-| 9 | Trojan-REALITY |
-| 10 | VMess-WS-TLS |
+Snell v3 和 NaiveProxy 的导出面受限，客户端兼容范围较窄。Snell v3 没有统一 URI；只对 Mihomo v3 明确支持的 `aes-128-gcm` 配置提供无损导出。NaiveProxy 的 sing-box 原生客户端依赖特定平台/构建，自签名证书仅适合测试。
 
-每个菜单项都是经过约束的完整协议栈，不要求用户组合传输层、安全层和内层协议。配置在写入前必须通过 shoes `--dry-run`，服务激活失败会自动回滚。
+H2MUX 客户端偏好也标为实验性：仅 VMess WebSocket TLS、VLESS WebSocket TLS 和 Trojan TLS 在已验证范围内开放；sing-box 导出携带设置，普通分享 URI/QR 不携带，Mihomo H2MUX 导出明确拒绝。
 
-## 客户端导出
+每个菜单项都是完整协议栈。候选配置先通过 `shoes --dry-run`，再原子提交；激活失败回滚。无法无损表达的客户端格式会返回明确错误，不生成伪 URI 或近似配置。
 
-ping-rust 会输出协议分享链接，并可导出 Clash Meta、sing-box 与 Nekobox 格式。由于客户端能力不同，无法无损表达的组合会明确报错，不会静默丢失字段。
-
-## 链式出口
-
-当前链式代理支持 SOCKS5、HTTP/HTTPS、Shadowsocks、VLESS TCP/TLS/Reality/WebSocket 和 Trojan TLS/WebSocket。
-
-Hysteria2、TUIC、WireGuard/WARP 暂不能作为 shoes 链式出口。详情参见[链式代理](Chain-Proxy)。
