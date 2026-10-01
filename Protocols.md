@@ -23,3 +23,11 @@ H2MUX 客户端偏好也标为实验性：仅 VMess WebSocket TLS、VLESS WebSoc
 每个菜单项都是完整协议栈。候选配置先通过 `shoes --dry-run`，再原子提交；激活失败回滚。无法无损表达的客户端格式会返回明确错误，不生成伪 URI 或近似配置。
 
 GitHub Release shoes v0.2.7 与固定 pin 均通过 H2MUX 本地 TCP 数据面验证（VMess/VLESS WebSocket TLS、Trojan TLS；sing-box 1.14.2 Trojan）。这不改变热重载只适用固定 pin 的限制。具体范围和 CI 证据见主仓库 `COMPLETION_AUDIT.md`。
+
+## NaiveProxy 测试证书（PR #19，待发布）
+
+自签测试模式生成的证书以当前时间减 1 小时为生效时间，有效期为 397 天。添加和查看显示 UTC 到期日期；`sudo prs status`、`service status` 和菜单服务状态在剩余不足 30 天或过期时警告。生产环境继续使用受信任证书；其他协议的自签生成方式不变。
+
+到期后使用 `sudo prs regenerate-test-certificate <配置名称>`，或进入“更改配置 → 重新生成测试证书”。更新经过 shoes dry-run、原子提交、受控重启；失败恢复原证书、配置及服务状态。更新后重新导出客户端配置并信任新证书。此流程不跳过客户端证书验证。
+
+v0.2.0 的 NaiveProxy 自签测试证书有效期过长，与 Chromium 系客户端不兼容。升级后，缺少有效期元数据的旧自签 profile 会提示重新生成；不会自动替换证书。有效期修复的实机客户端信任结果须以主仓库 COMPLETION_AUDIT.md 中的续验收为准。
