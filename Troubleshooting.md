@@ -50,3 +50,15 @@ Pool 可通过 `9 → 1 → 7 → 3) 测试 Pool 内全部节点` 手动逐个�
 
 安装器会重试下载，但无法绕过网络封锁。可以在可访问 GitHub 的设备下载 Release 资产和 `SHA256SUMS`，验证后再传到 VPS。
 
+## Hot Reload 的 shoes 来源要求
+
+热重载需要 `verified-pin` 来源，revision 必须是 `386b11532424b8665ee3e46340c6236fb3c47595`。默认一键安装使用 GitHub Release，因此不启用 Verified Hot Reload。新增、改端口、删除非最后节点使用受控重启，MainPID 改变是预期结果；操作会输出具体原因。unit 被修改、存在 drop-in 或文件锚点未就绪时也使用受控重启。
+
+在 `prs → 6) 更新 → shoes 内核` 中选择已验证固定 pin，或执行：
+
+```bash
+sudo ping-rust update --method cargo
+```
+
+源码编译需要 Rust、C linker、Git 和构建依赖，耗时取决于 CPU、磁盘和缓存。低于 1 GiB 内存不建议编译；需预留内存、swap 和磁盘空间。实测耗时与峰值见主仓库验收记录。切换成功后 provenance 才是 `verified-pin`。满足来源、unit、drop-in 和锚点条件后，监听变更才尝试热重载并验证 PID 与监听；验证失败恢复旧配置和服务。
+

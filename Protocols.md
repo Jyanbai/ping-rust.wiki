@@ -22,3 +22,4 @@ H2MUX 客户端偏好也标为实验性：仅 VMess WebSocket TLS、VLESS WebSoc
 
 每个菜单项都是完整协议栈。候选配置先通过 `shoes --dry-run`，再原子提交；激活失败回滚。无法无损表达的客户端格式会返回明确错误，不生成伪 URI 或近似配置。
 
+GitHub Release shoes v0.2.7 与固定 pin 均通过 H2MUX 本地 TCP 数据面验证（VMess/VLESS WebSocket TLS、Trojan TLS；sing-box 1.14.2 Trojan）。这不改变热重载只适用固定 pin 的限制。具体范围和 CI 证据见主仓库 `COMPLETION_AUDIT.md`。

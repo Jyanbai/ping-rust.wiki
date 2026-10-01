@@ -2,7 +2,7 @@
 
 `ping-rust` 是使用 Rust 编写的 [cfal/shoes](https://github.com/cfal/shoes) 安装与管理工具，提供接近 233boy 的数字菜单体验。当前稳定版为 **v0.2.0**。
 
-v0.2.0 提供 13 种受管协议、Verified Hot Reload、Chain Proxy 2.0、Update Center 与实验性 H2MUX 客户端偏好。协议兼容边界见[支持协议](Protocols)，验证方式见主仓库的 [COMPLETION_AUDIT.md](https://github.com/Jyanbai/ping-rust/blob/main/COMPLETION_AUDIT.md)。
+v0.2.0 提供 13 种受管协议、Verified Hot Reload、Chain Proxy 2.0、Update Center 与实验性 H2MUX 客户端偏好。热重载需要固定 pin 构建；默认一键安装使用 Release 来源，监听变更使用受控重启。切换方法与编译耗时、内存要求见[运维管理](Operations)。协议兼容边界见[支持协议](Protocols)，验证方式见主仓库的 [COMPLETION_AUDIT.md](https://github.com/Jyanbai/ping-rust/blob/main/COMPLETION_AUDIT.md)。
 
 ## 一键安装
 
