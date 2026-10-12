@@ -57,6 +57,8 @@ sudo systemctl status shoes.service
 
 ## Hot Reload 的 shoes 来源要求
 
+默认安装、bootstrap、新增节点时的自动安装与 `update --method release` 只安装经过验收的固定 shoes Release（当前 `v0.2.7`，即源码中的 `SHOES_RELEASE_TAG`），不跟随上游 latest。上游发布更新版本时，Update Center 只提示“上游有更新版本 vX（未经验证）”，不会自动安装。
+
 热重载需要 `verified-pin` 来源，revision 必须是 `386b11532424b8665ee3e46340c6236fb3c47595`。默认一键安装使用 GitHub Release，因此不启用 Verified Hot Reload。新增、改端口、删除非最后节点使用受控重启，MainPID 改变是预期结果；操作会输出具体原因。unit 被修改、存在 drop-in 或文件锚点未就绪时也使用受控重启。
 
 在 `prs → 6) 更新 → shoes 内核` 中选择已验证固定 pin，或执行：
