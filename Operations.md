@@ -25,7 +25,7 @@ sudo ping-rust self-update
 sudo ping-rust self-update --version v0.2.0
 ```
 
-主菜单 `6) 更新` 是 Update Center：提供 ping-rust 自更新、已验证 shoes pin、显式 Release 安装和状态检查。Release 安装固定为经过验收的 shoes `v0.2.7`（`SHOES_RELEASE_TAG`）；上游有更新 Release 时只显示“未经验证”提示，不会自动安装。已知较低 shoes Release 默认拒绝，需明确允许降级。自更新会验证 Release 来源、`SHA256SUMS` 与目标版本，使用原子替换并在失败时回滚。
+主菜单 `6) 更新` 是 Update Center：提供 ping-rust 自更新、已验证 shoes pin、显式 Release 安装和状态检查。Release 安装固定为经过验收的 shoes `v0.3.6`（`SHOES_RELEASE_TAG`）；上游有更新 Release 时只显示“未经验证”提示，不会自动安装。已知较低 shoes Release 默认拒绝，需明确允许降级。自更新会验证 Release 来源、`SHA256SUMS` 与目标版本，使用原子替换并在失败时回滚。
 
 ## 备份和恢复
 
@@ -46,7 +46,7 @@ sudo ping-rust uninstall --purge
 
 ## Hot Reload 的 shoes 来源要求
 
-热重载需要 `verified-pin` 来源，revision 必须是 `386b11532424b8665ee3e46340c6236fb3c47595`。默认一键安装使用 GitHub Release，因此不启用 Verified Hot Reload。新增、改端口、删除非最后节点使用受控重启，MainPID 改变是预期结果；操作会输出具体原因。unit 被修改、存在 drop-in 或文件锚点未就绪时也使用受控重启。
+热重载需要 `verified-pin` 来源，revision 必须是 `3737e07467387044e677ae7cf8b1c16d291f1b68`。shoes v0.3.6 watcher 监听配置父目录，源码去抖窗口为 5 秒；ping-rust 使用 10 秒超时和同目录原子替换，不再触碰额外锚点文件。默认一键安装使用 GitHub Release，因此不启用 Verified Hot Reload。新增、改端口、删除非最后节点只有在 MainPID 不变、服务 active、监听集合更新且 journal 只增加一次 `Servers ready` 时才算成功；unit 被修改或存在 drop-in 时使用受控重启。
 
 在 `prs → 6) 更新 → shoes 内核` 中选择已验证固定 pin，或执行：
 
