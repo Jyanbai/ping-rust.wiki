@@ -4,6 +4,7 @@
 - [安装说明](Installation)
 - [快速开始](Quick-Start)
 - [支持协议](Protocols)
+- [VLESS-ENC（开发分支）](VLESS-ENC)
 - [链式代理](Chain-Proxy)
 - [运维管理](Operations)
 - [故障排查](Troubleshooting)
