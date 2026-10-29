@@ -1,4 +1,4 @@
-# 支持协议（v0.2.0）
+# 支持协议（v0.3.0）
 
 | 菜单 | 协议 | 分级 |
 |---:|---|---|
@@ -15,7 +15,7 @@
 | 11 | SOCKS5 | 稳定 |
 | 12 | Snell v3 | 实验性 |
 | 13 | NaiveProxy | 实验性 |
-| 14 | VLESS-ENC（开发分支，未发版） | [使用与兼容要求](VLESS-ENC) |
+| 14 | VLESS-ENC | [使用与兼容要求](VLESS-ENC) |
 
 Snell v3 和 NaiveProxy 的导出面受限，客户端兼容范围较窄。Snell v3 没有统一 URI；只对 Mihomo v3 明确支持的 `aes-128-gcm` 配置提供无损导出。NaiveProxy 的 sing-box 原生客户端依赖特定平台/构建，自签名证书仅适合测试。
 

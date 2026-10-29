@@ -60,5 +60,5 @@ Pool 可通过 `9 → 1 → 7 → 3) 测试 Pool 内全部节点` 手动逐个�
 sudo ping-rust update --method cargo
 ```
 
-源码编译需要 Rust、C linker、Git 和构建依赖，耗时取决于 CPU、磁盘和缓存。低于 1 GiB 内存不建议编译；需预留内存、swap 和磁盘空间。实测耗时与峰值见主仓库验收记录。切换成功后 provenance 才是 `verified-pin`。满足来源、unit、drop-in 和锚点条件后，监听变更才尝试热重载并验证 PID 与监听；验证失败恢复旧配置和服务。
+源码编译需要 Rust、C linker、Git 和构建依赖，耗时取决于 CPU、磁盘和缓存。低于 1 GiB 内存不建议编译；需预留内存、swap 和磁盘空间。实测耗时与峰值见主仓库验收记录。切换成功后 provenance 才是 `verified-pin`。满足来源、unit 和 drop-in 条件后，监听变更才尝试热重载并验证 PID 与监听；验证失败恢复旧配置和服务。
 

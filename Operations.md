@@ -22,7 +22,7 @@ sudo journalctl -u shoes.service -f
 
 ```bash
 sudo ping-rust self-update
-sudo ping-rust self-update --version v0.2.0
+sudo ping-rust self-update --version v0.3.0
 ```
 
 主菜单 `6) 更新` 是 Update Center：提供 ping-rust 自更新、已验证 shoes pin、显式 Release 安装和状态检查。Release 安装固定为经过验收的 shoes `v0.3.6`（`SHOES_RELEASE_TAG`）；上游有更新 Release 时只显示“未经验证”提示，不会自动安装。已知较低 shoes Release 默认拒绝，需明确允许降级。自更新会验证 Release 来源、`SHA256SUMS` 与目标版本，使用原子替换并在失败时回滚。
@@ -54,5 +54,5 @@ sudo ping-rust uninstall --purge
 sudo ping-rust update --method cargo
 ```
 
-源码编译需要 Rust、C linker、Git 和构建依赖，耗时取决于 CPU、磁盘和缓存。低于 1 GiB 内存不建议编译；需预留内存、swap 和磁盘空间。实测耗时与峰值见主仓库验收记录。切换成功后 provenance 才是 `verified-pin`。满足来源、unit、drop-in 和锚点条件后，监听变更才尝试热重载并验证 PID 与监听；验证失败恢复旧配置和服务。
+源码编译需要 Rust、C linker、Git 和构建依赖，耗时取决于 CPU、磁盘和缓存。低于 1 GiB 内存不建议编译；需预留内存、swap 和磁盘空间。实测耗时与峰值见主仓库验收记录。切换成功后 provenance 才是 `verified-pin`。满足来源、unit 和 drop-in 条件后，监听变更才尝试热重载并验证 PID 与监听；验证失败恢复旧配置和服务。
 
